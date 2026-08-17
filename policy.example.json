@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "global": {
+    "max_body_bytes": 262144,
+    "ipv6_key_bits": 64,
+    "fail_closed": false
+  },
+  "networks": {
+    "trusted_proxies": ["10.0.0.0/8"],
+    "client_ip_header": "Cf-Connecting-Ip",
+    "bot_score_header": "Cf-Bot-Management-Score"
+  },
+  "challenge": {
+    "pass_ttl": "10m",
+    "pass_max_uses": 20,
+    "cookie_name": "guard_pass",
+    "cookie_secure": true
+  },
+  "reputation": {
+    "window": "1h",
+    "min_samples": 5,
+    "cache_ttl": "10s",
+    "blocklist_refresh": "30s"
+  },
+  "risk_weights": {
+    "bot_score": 0.35,
+    "no_device_id": 0.15,
+    "reputation": 0.5
+  },
+  "flows": {
+    "login": {
+      "ip_per_min": 30,
+      "identifier_per_min": 10,
+      "challenge_at": 0.35,
+      "block_at": 0.6,
+      "throttle_backoff": "30s"
+    },
+    "registration": {
+      "ip_per_min": 10,
+      "identifier_per_min": 5,
+      "challenge_at": 0.3,
+      "block_at": 0.55,
+      "throttle_backoff": "60s"
+    },
+    "recovery": {
+      "ip_per_min": 10,
+      "identifier_per_min": 3,
+      "challenge_at": 0.3,
+      "block_at": 0.5,
+      "throttle_backoff": "60s"
+    },
+    "verification": {
+      "ip_per_min": 20,
+      "identifier_per_min": 5,
+      "challenge_at": 0.35,
+      "block_at": 0.6,
+      "throttle_backoff": "60s"
+    },
+    "settings": {
+      "ip_per_min": 30,
+      "identifier_per_min": 15,
+      "challenge_at": 0.45,
+      "block_at": 0.65,
+      "throttle_backoff": "30s"
+    }
+  }
+}
